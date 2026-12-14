@@ -3,126 +3,279 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link rel="shortcut icon" type="image/png" href="/icon.png" />
-
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link
-      href="https://fonts.googleapis.com/css?family=Poppins:400,500,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="style.css" />
-    <title>Bankist</title>
+    <title>Bankist — Sign in</title>
   </head>
   <body>
-    <!-- TOP NAVIGATION -->
-    <nav>
-      <p class="welcome">Log in to get started</p>
-      <img src="logo.png" alt="Logo" class="logo" />
-      <form class="login">
-        <input
-          type="text"
-          placeholder="user"
-          class="login__input login__input--user"
-        />
-        <!-- In practice, use type="password" -->
-        <input
-          type="text"
-          placeholder="PIN"
-          maxlength="4"
-          class="login__input login__input--pin"
-        />
-        <button class="login__btn">&rarr;</button>
-      </form>
-    </nav>
-    <div class="welcome_page">
-      <h1>Dummy Accounts</h1>
-      <p>User: js | Pin: 1111</p>
-      <p>User: jd | Pin: 2222</p>
+    <!-- ============ LOGIN SCREEN ============ -->
+    <section class="auth" id="auth">
+      <aside class="auth__brand">
+        <!-- Looping background video; the source is set by script.js only on
+             screens where this panel is visible (and not for reduced motion) -->
+        <video
+          class="auth__video"
+          id="auth-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="media/bankist-login-bg-poster.jpg"
+          aria-hidden="true"
+          data-src="media/bankist-login-bg.mp4"
+        ></video>
+        <img src="logo.png" alt="" class="auth__logo" />
+        <div class="auth__pitch">
+          <h1>Banking that keeps up with you.</h1>
+          <p>
+            Track every transaction, move money between accounts and request
+            loans in seconds.
+          </p>
+          <ul class="auth__features">
+            <li>Real-time balance &amp; history</li>
+            <li>Instant transfers</li>
+            <li>Loans approved in seconds</li>
+          </ul>
+        </div>
+        <p class="auth__fineprint">Demo application · No real money involved</p>
+      </aside>
+
+      <div class="auth__panel">
+        <form class="auth__card" id="login-form" novalidate>
+          <img src="logo.png" alt="Bankist" class="auth__logo auth__logo--mobile" />
+          <h2 class="auth__title">Welcome back</h2>
+          <p class="auth__subtitle">Sign in to your Bankist account</p>
+
+          <div class="alert" id="login-alert" role="alert" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z" />
+            </svg>
+            <span id="login-alert-text"></span>
+          </div>
+
+          <div class="field" id="field-user">
+            <label for="login-user" class="field__label">Username</label>
+            <input
+              id="login-user"
+              class="field__input"
+              type="text"
+              autocomplete="username"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Enter your username"
+              aria-describedby="login-user-error"
+            />
+            <p class="field__error" id="login-user-error"></p>
+          </div>
+
+          <div class="field" id="field-pin">
+            <label for="login-pin" class="field__label">PIN</label>
+            <div class="field__wrap">
+              <input
+                id="login-pin"
+                class="field__input"
+                type="password"
+                inputmode="numeric"
+                autocomplete="current-password"
+                maxlength="4"
+                placeholder="4-digit PIN"
+                aria-describedby="login-pin-error"
+              />
+              <button
+                type="button"
+                class="field__toggle"
+                id="toggle-pin"
+                aria-label="Show PIN"
+              >
+                Show
+              </button>
+            </div>
+            <p class="field__error" id="login-pin-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary" id="login-btn">
+            Sign in
+          </button>
+
+          <div class="divider"><span>or</span></div>
+
+          <button type="button" class="btn btn--ghost" id="guest-btn">
+            Continue as guest
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <div class="dashboard" id="dashboard" hidden>
+      <nav class="topbar">
+        <img src="logo.png" alt="Bankist" class="topbar__logo" />
+        <p class="welcome">Welcome back</p>
+        <button
+          type="button"
+          class="btn btn--small btn--directory"
+          id="open-directory-btn"
+          aria-haspopup="dialog"
+          aria-controls="directory-modal"
+          aria-label="Account directory"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.7 0-8 1.3-8 4v2h9v-2c0-1.4.7-2.6 1.8-3.5A13 13 0 0 0 8 13Zm8 0c-3 0-9 1.5-9 4.5V20h18v-2.5c0-3-6-4.5-9-4.5Z"/></svg>
+          <span class="btn__label">Account directory</span>
+          <span class="btn__pill" id="directory-pill" title="Active accounts you can pay"></span>
+        </button>
+        <button class="btn btn--small" id="logout-btn">Log out</button>
+      </nav>
+
+      <div class="guest-banner" id="guest-banner" hidden>
+        You're browsing as a guest. Changes are not saved and reset on next visit.
+      </div>
+
+      <main class="app">
+        <!-- BALANCE -->
+        <div class="balance">
+          <div>
+            <p class="balance__label">Current balance</p>
+            <p class="balance__date">As of <span class="date"></span></p>
+          </div>
+          <p class="balance__value"></p>
+        </div>
+
+        <!-- MOVEMENTS -->
+        <section class="movements-card" aria-label="Transactions">
+          <div class="movements__toolbar">
+            <label class="picker">
+              <span class="picker__label">Show</span>
+              <select id="movements-period" class="picker__select">
+                <option value="last10">Last 10 transactions</option>
+                <option value="thisMonth">Current month</option>
+                <option value="lastMonth">Last month</option>
+                <option value="last3">Last 3 months</option>
+                <option value="last6">Last 6 months</option>
+                <option value="last12">Last 12 months</option>
+                <option value="all">All transactions</option>
+              </select>
+            </label>
+            <label class="picker">
+              <span class="picker__label">Type</span>
+              <select id="movements-type" class="picker__select">
+                <option value="all">All types</option>
+                <option value="in">Money in</option>
+                <option value="out">Money out</option>
+                <option value="sent">Sent</option>
+                <option value="received">Received</option>
+                <option value="loan">Loan</option>
+                <option value="interest">Interest</option>
+                <option value="deposit">Deposit</option>
+                <option value="withdrawal">Withdrawal</option>
+              </select>
+            </label>
+          </div>
+          <div class="movements__meta">
+            <p class="movements__info"></p>
+            <button type="button" class="btn-pdf" id="download-pdf-btn" title="Download this statement as a PDF">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+              </svg>
+              <span class="btn-pdf__text">Download PDF</span>
+            </button>
+          </div>
+          <div class="movements"></div>
+        </section>
+
+        <!-- SUMMARY -->
+        <div class="summary">
+          <p class="summary__label">In</p>
+          <p class="summary__value summary__value--in"></p>
+          <p class="summary__label">Out</p>
+          <p class="summary__value summary__value--out"></p>
+          <p class="summary__label">Interest</p>
+          <p class="summary__value summary__value--interest"></p>
+          <p class="summary__period"></p>
+        </div>
+
+        <!-- OPERATION: TRANSFERS -->
+        <div class="operation operation--transfer">
+          <div class="operation__head">
+            <h2>Transfer money</h2>
+            <button type="button" class="link-btn" id="find-user-btn" aria-haspopup="dialog" aria-controls="directory-modal">
+              Find a user
+            </button>
+          </div>
+          <form class="form form--transfer">
+            <input type="text" class="form__input form__input--to" autocapitalize="off" />
+            <input type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" class="form__input form__input--amount" />
+            <button class="form__btn form__btn--transfer" aria-label="Transfer">&rarr;</button>
+            <label class="form__label">Transfer to</label>
+            <label class="form__label">Amount</label>
+          </form>
+        </div>
+
+        <!-- OPERATION: LOAN -->
+        <div class="operation operation--loan">
+          <h2>Request loan</h2>
+          <form class="form form--loan">
+            <input type="text" inputmode="numeric" autocomplete="off" placeholder="0" class="form__input form__input--loan-amount" />
+            <button class="form__btn form__btn--loan" aria-label="Request loan">&rarr;</button>
+            <label class="form__label form__label--loan">Amount</label>
+          </form>
+        </div>
+
+        <!-- OPERATION: CLOSE -->
+        <div class="operation operation--close">
+          <h2>Close account</h2>
+          <form class="form form--close">
+            <input type="text" class="form__input form__input--user" autocapitalize="off" />
+            <input type="password" inputmode="numeric" maxlength="4" class="form__input form__input--pin" />
+            <button class="form__btn form__btn--close" aria-label="Close account">&rarr;</button>
+            <label class="form__label">Confirm user</label>
+            <label class="form__label">Confirm PIN</label>
+          </form>
+        </div>
+
+        <!-- LOGOUT TIMER -->
+        <p class="logout-timer">
+          You will be logged out in <span class="timer">05:00</span>
+        </p>
+      </main>
     </div>
-    <main class="app">
-      <!-- BALANCE -->
-      <div class="balance">
+
+    <!-- ============ ACCOUNT DIRECTORY (POPUP) ============ -->
+    <dialog class="directory" id="directory-modal" aria-labelledby="directory-title">
+      <div class="directory__head">
         <div>
-          <p class="balance__label">Current balance</p>
-          <p class="balance__date">
-            As of <span class="date">05/03/2037</span>
+          <h2 id="directory-title">Account directory</h2>
+          <p class="directory__sub">
+            Active accounts you can send money to.
           </p>
         </div>
-        <p class="balance__value">0000€</p>
+        <button type="button" class="directory__close" id="close-directory-btn" aria-label="Close account directory">
+          &times;
+        </button>
       </div>
-
-      <!-- MOVEMENTS -->
-      <div class="movements">
-        <div class="movements__row">
-          <div class="movements__type movements__type--deposit">2 deposit</div>
-          <div class="movements__date">3 days ago</div>
-          <div class="movements__value">4 000€</div>
-        </div>
-        <div class="movements__row">
-          <div class="movements__type movements__type--withdrawal">
-            1 withdrawal
-          </div>
-          <div class="movements__date">24/01/2037</div>
-          <div class="movements__value">-378€</div>
-        </div>
+      <div class="directory__tools">
+        <input
+          type="search"
+          class="directory__search"
+          placeholder="Search name or username"
+          aria-label="Search accounts"
+          autocapitalize="off"
+          spellcheck="false"
+        />
       </div>
+      <p class="directory__count"></p>
+      <ul class="directory__list"></ul>
+    </dialog>
 
-      <!-- SUMMARY -->
-      <div class="summary">
-        <p class="summary__label">In</p>
-        <p class="summary__value summary__value--in">0000€</p>
-        <p class="summary__label">Out</p>
-        <p class="summary__value summary__value--out">0000€</p>
-        <p class="summary__label">Interest</p>
-        <p class="summary__value summary__value--interest">0000€</p>
-        <button class="btn--sort">&downarrow; SORT</button>
-      </div>
+    <!-- TOASTS -->
+    <div class="toasts" id="toasts" aria-live="polite"></div>
 
-      <!-- OPERATION: TRANSFERS -->
-      <div class="operation operation--transfer">
-        <h2>Transfer money</h2>
-        <form class="form form--transfer">
-          <input type="text" class="form__input form__input--to" />
-          <input type="number" class="form__input form__input--amount" />
-          <button class="form__btn form__btn--transfer">&rarr;</button>
-          <label class="form__label">Transfer to</label>
-          <label class="form__label">Amount</label>
-        </form>
-      </div>
-
-      <!-- OPERATION: LOAN -->
-      <div class="operation operation--loan">
-        <h2>Request loan</h2>
-        <form class="form form--loan">
-          <input type="number" class="form__input form__input--loan-amount" />
-          <button class="form__btn form__btn--loan">&rarr;</button>
-          <label class="form__label form__label--loan">Amount</label>
-        </form>
-      </div>
-
-      <!-- OPERATION: CLOSE -->
-      <div class="operation operation--close">
-        <h2>Close account</h2>
-        <form class="form form--close">
-          <input type="text" class="form__input form__input--user" />
-          <input
-            type="password"
-            maxlength="6"
-            class="form__input form__input--pin"
-          />
-          <button class="form__btn form__btn--close">&rarr;</button>
-          <label class="form__label">Confirm user</label>
-          <label class="form__label">Confirm PIN</label>
-        </form>
-      </div>
-
-      <!-- LOGOUT TIMER -->
-      <p class="logout-timer">
-        You will be logged out in <span class="timer">05:00</span>
-      </p>
-    </main>
-
+    <script src="statement-pdf.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
